@@ -19,7 +19,6 @@ export function ClientTable({ initialUsers, initialTotalPages, perPage }: Client
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(page < initialTotalPages);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [pendingDelete, setPendingDelete] = useState<{ user: User; timer: NodeJS.Timeout } | null>(null);
 
   // CSR: Fetch more users on scroll
   useEffect(() => {
@@ -66,7 +65,6 @@ export function ClientTable({ initialUsers, initialTotalPages, perPage }: Client
     const undoDelete = () => {
       clearTimeout(timer);
       setUsers((prev) => [userToDelete, ...prev]);
-      setPendingDelete(null);
       toast.dismiss();
     };
 
@@ -96,11 +94,9 @@ export function ClientTable({ initialUsers, initialTotalPages, perPage }: Client
     );
 
     timer = setTimeout(() => {
-      setPendingDelete(null);
       toast.dismiss(toastId);
     }, 3000);
 
-    setPendingDelete({ user: userToDelete, timer });
   };
 
   return (
